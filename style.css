@@ -305,3 +305,8 @@ table.sc tr.lead td{color:var(--sea-dark)}
 .alb-ans{font-size:13px;margin:0 0 4px;color:var(--ink)}
 .alb-ans b{color:var(--red);font-size:15px;margin:0 4px}
 .alb-ans small{display:block;color:var(--sub);font-size:11px}
+
+/* ---------- ダブルタップで拡大しない（スマホ） ---------- */
+html,body{touch-action:manipulation}
+button,a,label,select,input,textarea,[role="button"]{touch-action:manipulation}
+button,[role="button"]{-webkit-user-select:none;user-select:none}
