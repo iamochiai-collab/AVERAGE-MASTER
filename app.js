@@ -9,9 +9,11 @@ const $ = id => document.getElementById(id);
 const app = $("app");
 const THEMES = window.THEMES || [];
 const THEMES_DEEP = window.THEMES_DEEP || [];
-const KINDS = [["normal","ふつう"],["deep","おとな"],["mix","ミックス"]];
+const KINDS = [["normal","ふつう"],["pop","ポップ"],["deep","おとな"],["mix","ぜんぶ"]];
+const isPop = t => t && t.cat==="ポップ";
 const themeIds = kind => {
   const n=THEMES.map((_,i)=>"n"+i), d=THEMES_DEEP.map((_,i)=>"d"+i);
+  if(kind==="pop") return n.filter(i=>isPop(THEMES[+i.slice(1)])).concat(d.filter(i=>isPop(THEMES_DEEP[+i.slice(1)])));
   return kind==="deep"?d : kind==="mix"?n.concat(d) : n;
 };
 const themeById = id => {
@@ -21,8 +23,9 @@ const themeById = id => {
 const kindLabel = k => (KINDS.find(x=>x[0]===k)||KINDS[0])[1];
 function kindSegHTML(cur){
   const desc = cur==="deep" ? `💼 おとな：お金・結婚・仕事など、おとな向けのお題（${THEMES_DEEP.length}題）`
+    : cur==="pop" ? `🎉 ポップ：お年玉・回転寿司・スマホなど、アンケート調査からの身近なお題（${themeIds("pop").length}題）`
     : cur==="mix" ? `ふつうとおとなが全部まざって出ます（${THEMES.length+THEMES_DEEP.length}題）`
-    : `子どもからおとなまで楽しめるお題（${THEMES.length}題）`;
+    : `子どもからおとなまで楽しめるお題（${THEMES.length}題、ポップもふくむ）`;
   return `<div class="seg kind">${KINDS.map(([k,l])=>`<button data-k="${k}" class="${cur===k?"on":""} ${k}">${l}</button>`).join("")}</div>
   <p class="muted" style="margin:8px 0 0">${desc}</p>`;
 }
